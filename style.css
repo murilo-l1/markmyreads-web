@@ -1,0 +1,378 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Gaegu', cursive;
+    background-color: #1e1e1e;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #7e6eeb; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
+
+.main-content {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem 2rem;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 10;
+}
+
+.info-card {
+    background-color: #252525;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 300px;
+    margin-right: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    height: fit-content;
+}
+
+.dropzone-card {
+    background-color: #252525;
+    border-radius: 12px;
+    padding: 2rem;
+    flex: 1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #7e6eeb;
+}
+
+.feature-list {
+    list-style-type: none;
+    margin-bottom: 1.5rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.feature-icon {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.feature-text {
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background-color: #7e6eeb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Gaegu', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #6a5cd6;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    background-color: #4a4a4a;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.dropzone {
+    width: 100%;
+    height: 200px;
+    border: 3px dashed #7e6eeb;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: rgba(126, 110, 235, 0.05);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.dropzone:hover {
+    background-color: rgba(126, 110, 235, 0.1);
+    transform: translateY(-5px);
+}
+
+.dropzone.active {
+    border-color: #fff;
+    background-color: rgba(126, 110, 235, 0.2);
+}
+
+.dropzone-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #7e6eeb;
+}
+
+.dropzone-text {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.dropzone-subtext {
+    font-size: 1rem;
+    opacity: 0.7;
+    text-align: center;
+}
+
+.file-info {
+    background-color: rgba(126, 110, 235, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(126, 110, 235, 0.3);
+}
+
+.file-details {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.loading-status {
+    text-align: center;
+    padding: 2rem;
+    color: #7e6eeb;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(126, 110, 235, 0.3);
+    border-top: 4px solid #7e6eeb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.books-section {
+    margin: 1.5rem 0;
+}
+
+.books-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.books-header h3 {
+    color: #7e6eeb;
+    font-size: 1.2rem;
+}
+
+.books-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.books-actions button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    background-color: rgba(126, 110, 235, 0.2);
+    border: 1px solid rgba(126, 110, 235, 0.5);
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.books-actions button:hover {
+    background-color: rgba(126, 110, 235, 0.3);
+}
+
+.books-container {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid rgba(126, 110, 235, 0.2);
+}
+
+.book-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.book-item:last-child {
+    border-bottom: none;
+}
+
+.book-checkbox {
+    margin-right: 0.8rem;
+    accent-color: #7e6eeb;
+}
+
+.book-title {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.selected-summary {
+    background-color: rgba(126, 110, 235, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid rgba(126, 110, 235, 0.3);
+}
+
+.selected-books-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.selected-book-tag {
+    background-color: rgba(126, 110, 235, 0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(126, 110, 235, 0.5);
+}
+
+.more-books {
+    background-color: rgba(126, 110, 235, 0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.upload-btn {
+    background-color: #28a745;
+    margin-top: 1rem;
+}
+
+.upload-btn:hover {
+    background-color: #218838;
+}
+
+.message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.5);
+}
+
+.error {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.5);
+}
+
+.formats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.format-badge {
+    background-color: rgba(126, 110, 235, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(126, 110, 235, 0.3);
+}
+
+.footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column;
+    }
+    
+    .info-card {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 2rem;
+    }
+    
+    .logo {
+        font-size: 2.5rem;
+    }
+    
+    .books-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

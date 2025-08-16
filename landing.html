@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkMyReads</title>
+    <link rel="icon" href="assets/mmr.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+    <div x-data="uploadManager()">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="logo">MarkMyReads</h1>
+            <p class="tagline">Transform your highlights effortless</p> 
+        </div>
+        
+        <div class="main-content">
+            <div class="card-container">
+                <!-- Info Card -->
+                <div class="info-card">
+                    <h2 class="card-title">QUICK START GUIDE</h2>
+                    <ol class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon"></span>
+                            <span class="feature-text">Upload your MyClippings.txt file</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-text">Select the books you want</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-text">Choose across different export options</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-text">Visualize your highlights with better disposition</span>
+                        </li>
+                    </ol>
+                    <button class="btn">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Dropzone Card -->
+                <div class="dropzone-card">
+                    <h2 class="card-title">First, upload your MyClippings</h2>
+                    
+                    <!-- Main Dropzone -->
+                    <div 
+                        class="dropzone" 
+                        :class="{ 'active': isDragging }"
+                        @dragenter.prevent="isDragging = true"
+                        @dragover.prevent="isDragging = true"
+                        @dragleave.prevent="isDragging = false"
+                        @drop.prevent="handleDrop"
+                        @click="$refs.fileInput.click()"
+                    >
+                        <input 
+                            type="file" 
+                            x-ref="fileInput"
+                            accept=".txt" 
+                            @change="handleFileSelect($event)"
+                            :disabled="loading"
+                            style="display: none;"
+                        >
+                        <div class="dropzone-icon">📚</div>
+                        <p class="dropzone-text">Drop MyClippings here</p>
+                        <p class="dropzone-subtext">or click to browse your files</p>
+                    </div>
+                    
+                    <!-- Loading -->
+                    <template x-if="loading">
+                        <div class="loading-status">
+                            <div class="loading-spinner"></div>
+                            <p>Uploading file...</p>
+                        </div>
+                    </template>
+                    
+                    <!-- Status Messages -->
+                    <template x-if="message">
+                        <div class="message" :class="messageType" x-text="message"></div>
+                    </template>
+                    
+                    <!-- Format Badges -->
+                    <div class="formats">
+                        <div class="format-badge">TXT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            © 2025 MarkMyReads - Organize your reading journey
+        </div>
+    </div>
+</body>
+</html>
